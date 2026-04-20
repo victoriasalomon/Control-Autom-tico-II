@@ -1,0 +1,25 @@
+%% Clase práctica 20/04
+m = 250; k = 1600; c = 2000;
+
+A = [0 1 0 0; -k/m -c/m 0 0; 0 0 0 1; 0 0 -k/m -c/m];
+B = [0;1/(2*m);0;1/(2*m)];
+
+Qc = ctrb(A, B);    % Matriz de controlabilidad
+rank(Qc)            % Rango de la matriz
+
+%% Al no ser controlable, pongo otro actuador:
+B2 = [0 0; 1/m 0; 0 0; 0 1/m];
+Qc = ctrb(A,B2);
+rank(Qc)
+
+%% Observabilidad
+C = [1 0 0 0; 0 0 1 0];
+Qo = obsv(A, C);
+
+C2 = [1 0; -1 0];
+Qo = obsv(A, C2);
+rank(Qo)
+
+C = [1 0 0 0; 0 1 0 0];
+Qo = obsv(A, C);
+rank(Qo)
