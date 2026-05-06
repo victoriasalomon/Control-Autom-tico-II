@@ -1,0 +1,40 @@
+% Definimos las matrices del sistema
+A = [-1 0; 0 1];
+B = [-0.5; 0.5];
+C = [1 1];
+D = 0;
+sys = ss(A, B, C, D);
+
+% Definimos el tiempo y la entrada constante u=1
+% Simulamos de t=0 a t=1 para ver el estado en t=2 (un intervalo de 1 seg)
+t = 0:0.01:1; 
+u = ones(size(t)); 
+
+% Condición inicial que calculamos: x(1) = [-0.5; 1.5]
+x0 = [-0.5; 1.5];
+
+% Simulamos
+[y_sim, t_sim, x_sim] = lsim(sys, u, t, x0);
+
+% Resultados finales
+xf = x_sim(end, :)    % Debería dar [-0.5, 4.936]
+yf = y_sim(end)       % Debería dar 4.436
+
+% 2. Solución analítica
+% Definimos las funciones exactas que hallamos
+x1_t = -0.5 * ones(size(t_sim));
+x2_t = 2 * exp(t_sim) - 0.5;
+
+% --- 3. Verificación visual ---
+figure;
+subplot(2,1,1);
+plot(t_sim, x_sim(:,1), 'r.', t_sim, x1_t, 'b-');
+title('Verificación de x_1(t)');
+legend('Simulado', 'Teórico (Inciso a)');
+grid on;
+
+subplot(2,1,2);
+plot(t_sim, x_sim(:,2), 'r.', t_sim, x2_t, 'b-');
+title('Verificación de x_2(t)');
+legend('Simulado', 'Teórico (Inciso a)');
+grid on;
