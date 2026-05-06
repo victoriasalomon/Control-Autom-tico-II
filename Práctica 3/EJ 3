@@ -1,0 +1,31 @@
+% Tiempos y datos conocidos
+dt = 10;
+x10 = [10; 40; 100];
+x20 = [5; 10; 20];
+
+% Calculamos los factores de decaimiento (elementos de la MTE para t=10)
+phi_diag = x20 ./ x10; % Esto da [0.5; 0.25; 0.2]
+
+% Calculamos los autovalores (lambda = ln(factor) / dt)
+lambdas = log(phi_diag) / dt;
+
+% Armamos la matriz A diagonal
+A = diag(lambdas);
+B = zeros(3,1); % Evolución libre: no hay entrada
+C = eye(3);     % Queremos ver los 3 estados directamente
+D = zeros(3,1);
+
+sys = ss(A, B, C, D);
+
+% Tiempo de simulación (20 segundos para llegar de t=10 a t=30)
+t_sim = 0:0.1:20;
+
+% Usamos la función 'initial' para evolución libre (sin entrada u)
+[y, t_out, x] = initial(sys, x10, t_sim);
+
+% El valor en t_sim = 10 es t=20 real
+% El valor en t_sim = 20 es t=30 real
+x30_simulado = x(end, :);
+
+fprintf('Valores simulados en t=30:\n');
+fprintf('x1: %.2f | x2: %.2f | x3: %.2f\n', x30_simulado);
