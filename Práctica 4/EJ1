@@ -1,0 +1,29 @@
+%% EJ1 TP4
+
+%% A
+A = [0 1 0 ; 5 0 2; -2 0 -2];
+B = [-1; 1; -1];
+C = [0 1 1];
+D = 0;
+
+%% B
+A = [-4 2 0 ; 0 -3 0; 0 0 -2];
+B = [0; 1; -1];
+C = [1 0 0];
+D = 0;
+
+%% C
+A = [0 1 0 ; 0 0 1; -2 -1 -4];
+B = [0 0.5; 0.2 0; 2 1];
+C = [1 0 0; 0 1 1];
+D = 0;
+
+Qs = [0 0.5 0.2; 0.2 0 2; 2 1 -8.2]; % submatriz de nxn
+det(Qs); % me fijo si det != 0 -> rango = n
+
+sys = ss(A, B, C, D);   % Sistema
+
+H = zpk(sys);    % Función de transferencia
+
+Qc = ctrb(A, B) % Matriz de controlabilidad
+rank(Qc)        % Rango de la matriz
