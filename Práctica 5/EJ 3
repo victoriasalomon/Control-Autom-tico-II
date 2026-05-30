@@ -1,0 +1,41 @@
+Práctica 5, Ejercicio 3
+
+a)
+% Defino el sistema original
+m = 1; B = 4; K = 68;
+A = [0, 1; -K/m, -B/m];
+B = [0; 1/m];
+C = [1, 0];
+D = 0;
+
+sys_original = ss(A, B, C, D);
+
+% Simulamos la respuesta al impulso
+figure(1)
+impulse(sys_original, 5); 
+title('Respuesta al Impulso (Inciso a)');
+grid on;
+
+
+b)
+% Controlabilidad y Observabilidad.
+% rank = n = 2 -> El sistema es observable y controlable.
+Qc = ctrb(A, B)
+rango_Qc = rank(Qc)
+
+Qo = obsv(A, C)
+rango_Qo = rank (Qo)
+
+
+c)
+K = [66, 2];    % Vector de ganancias 
+A_LC = A - B*K; % Matriz de lazo cerrado
+sys_lc = ss(A_LC, B, C, D); % Sistema compensado
+
+% Simulamos la respuesta al impulso del sistema realimentado.
+figure(2)
+impulse(sys_original, 'r', sys_lc, 'b', 6); 
+grid on;
+title('Comprobación del Control de Suspensión (Inciso d)');
+legend('(Sin Actuador)', '(Con Actuador)');
+
