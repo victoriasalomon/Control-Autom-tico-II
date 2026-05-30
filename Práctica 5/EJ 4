@@ -1,0 +1,17 @@
+Práctica 5, Ejercicio 4.
+% Defino las matrices extendidas
+A_hat = [0 1 0 0; -2 -3 0 0; 0 0 0 1; -1 0 -1 0];
+B_hat = [0; 1; 0; 0];
+C_hat = [1, 0, 0, 0];
+
+% Calculo las ganancias para cumplir con las especificiones
+
+a)
+polos_a = [-6; -30; -35; -40];
+K_a = place(A_hat, B_hat, polos_a)
+
+
+b)
+polos_b = [-100; -500; -550; -600];
+K_b = place(A_hat, B_hat, polos_b)
+
