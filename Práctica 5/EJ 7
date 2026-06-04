@@ -1,0 +1,52 @@
+%% Ejercicio 7.b - Sistema Expandido (Control Integral)
+
+% 1. Definimos las matrices de la planta original (solo la columna de Va)
+A = [0   1   0; 
+     0  -1   1; 
+     0  -1 -10];
+B_control = [0; 0; 10];
+C = [1 0 0];
+
+% 2. Construimos las matrices aumentadas (Ae y Be) usando bloques
+Ae = [ A , zeros(3,1) ;
+      -C ,     0      ];
+      
+Be = [ B_control ; 
+           0     ];
+
+% 3. Cargamos los 4 polos deseados (los del papel)
+p1 = -1 + sqrt(3)*i;
+p2 = -1 - sqrt(3)*i;
+p3 = -10;
+p4 = -15;
+
+polos_deseados = [p1, p2, p3, p4];
+
+% 4. Calculamos el vector de ganancias Ke (tendrá 4 elementos)
+Ke = place(Ae, Be, polos_deseados);
+
+% Mostramos el resultado
+disp('El vector de ganancias Ke para el sistema expandido es:');
+disp(Ke);
+
+polos_observador = [-20, -20, -20];
+L = acker(A', C', polos_observador)'  % Usamos acker en vez de place
+
+%% Ejercicio 7.e - Observador Reducido para Sistema Expandido
+
+% 1. Definimos los bloques particionados (según el reordenamiento de estados)
+Aee = [ -1,   1 ; 
+        -1, -10 ];
+        
+Ame = [  1,   0 ; 
+         0,   0 ];
+
+% 2. Definimos los 2 polos para este observador de orden 2
+polos_reducido = [-20, -20.5];
+
+% 3. Calculamos la ganancia Lr con el comando place transpueto
+Lr = place(Aee', Ame', polos_reducido)';
+
+% Mostramos el resultado
+disp('Las ganancias del observador reducido Lr son:');
+disp(Lr);
