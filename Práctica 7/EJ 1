@@ -1,0 +1,16 @@
+Práctica 7 - EJ 1
+% Defino las matrices del sistema
+A = [-0.313, 56.7, 0; -0.014, -0.43, 0; 0, 56.7, 0];
+B = [0.232; 0.0203; 0];
+C = [0, 0, 1];
+
+% Defino los polos de lazo cerrado
+polos_lc = [-0.3 + 0.3i, -0.3 - 0.3i, -3];
+
+K = place(A, B, polos_lc) % Ganancia muy grande para la velocidad de pitch
+
+% Control óptimo
+Q = eye (3); % Mismo peso para todos los estados (Identidad)
+R = 1;
+K_opt = lqr (A, B, Q, R)
+
